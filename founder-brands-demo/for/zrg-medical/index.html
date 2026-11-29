@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta property="og:title" content="Tony, a short video for ZRG Medical">
+<meta property="og:description" content="Recorded for Tony and Mimi Lively. Your first month of LinkedIn posts and the people who decide where hospital surplus goes.">
+<meta property="og:image" content="https://founderbrands-concepts-founder-bran.vercel.app/for/zrg-medical/poster.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<title>Tony and Mimi, for ZRG</title>
+<style>
+:root{--ink:#1f2a44;--muted:#5a6272;--teal:#0e6e6e;--bg:#ffffff;--soft:#f3f6f8;--line:#dde3ea;--accent:#e9f4f4;--flag:#a15c00}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ink:#e7ecf3;--muted:#a5aebb;--teal:#4cc2c2;--bg:#12161d;--soft:#1a2029;--line:#2b3340;--accent:#16302f;--flag:#f0b35a}}
+:root[data-theme="dark"]{--ink:#e7ecf3;--muted:#a5aebb;--teal:#4cc2c2;--bg:#12161d;--soft:#1a2029;--line:#2b3340;--accent:#16302f;--flag:#f0b35a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+header.hero{padding:40px 0 28px;border-bottom:1px solid var(--line)}
+.eyebrow{font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--teal);font-weight:600}
+h1{font-size:clamp(28px,6vw,40px);line-height:1.15;margin:10px 0 14px}
+h2{font-size:clamp(22px,4.5vw,28px);line-height:1.2;margin:0 0 12px}
+section{padding:36px 0;border-bottom:1px solid var(--line)}
+.sub{color:var(--muted);font-size:18px;margin:0 0 20px}
+.vid{margin:0 0 20px}.vid video{width:100%;aspect-ratio:16/9;background:#000;border-radius:12px;display:block}.vid figcaption{font-size:14px;color:var(--muted);margin-top:8px}
+.video{aspect-ratio:16/9;background:var(--soft);border:1px solid var(--line);border-radius:12px;display:flex;align-items:center;justify-content:center;color:var(--muted);text-align:center;padding:16px;margin:0 0 20px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn{display:inline-block;background:var(--teal);color:#fff;text-decoration:none;font-weight:600;padding:14px 20px;border-radius:10px}
+.link{color:var(--teal);font-weight:600}
+.flag{color:var(--flag);font-size:13px;font-weight:600}
+.card{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:18px;margin:12px 0}
+.quote{border-left:3px solid var(--teal);padding:4px 0 4px 14px;margin:14px 0;font-style:italic}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:16px 0}
+.stat{background:var(--accent);border-radius:10px;padding:14px}
+.stat b{display:block;font-size:26px}
+.stat span{font-size:14px;color:var(--muted)}
+.excl{background:var(--accent);border-radius:10px;padding:14px 16px;font-weight:600}
+.post .who{font-weight:700}.post .role{color:var(--muted);font-size:14px;margin-bottom:8px}
+.lead b{display:block}.lead small{color:var(--muted)}
+.lead .dm{margin-top:8px;font-size:15px}
+ol.plan{padding-left:20px}ol.plan li{margin:0 0 12px}
+ul.stack{padding-left:20px}ul.stack li{margin:0 0 6px}
+.calc{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.calc label{font-size:14px;color:var(--muted);display:block}
+.calc input{width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font-size:16px}
+.result{margin-top:14px;font-size:18px}
+details{border-bottom:1px solid var(--line);padding:12px 0}
+summary{font-weight:600;cursor:pointer}
+footer{padding:32px 0 60px;color:var(--muted);font-size:14px}
+@media (max-width:520px){.calc{grid-template-columns:1fr}}
+
+/* walk-through tour: webcam bubble over the live page */
+[id]{scroll-margin-top:16px}
+.launch{position:relative;display:block;border-radius:12px;overflow:hidden;margin:0 0 20px;background:#000;text-decoration:none;color:#fff}
+.launch img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;opacity:.85}
+.launch .pb{position:absolute;left:50%;top:42%;width:72px;height:72px;margin:-36px 0 0 -36px;border-radius:50%;background:#fff;box-shadow:0 6px 24px rgba(0,0,0,.35)}
+.launch .pb::after{content:"";position:absolute;left:29px;top:22px;border-left:22px solid var(--teal);border-top:14px solid transparent;border-bottom:14px solid transparent}
+.launch .lt{position:absolute;left:0;right:0;bottom:0;padding:14px 16px;background:linear-gradient(transparent,rgba(0,0,0,.75))}
+.launch .lt b{display:block;font-size:18px}.launch .lt span{font-size:14px;opacity:.9}
+.bub{position:fixed;z-index:60;left:20px;bottom:20px;width:200px;transition:width .25s,left .25s}
+.bub .cam{position:relative;width:100%;aspect-ratio:1;border-radius:50%;overflow:hidden;background:#000;box-shadow:0 8px 30px rgba(0,0,0,.35);border:3px solid #fff;cursor:pointer}
+.bub video{width:100%;height:100%;object-fit:cover;object-position:50% 30%;display:block}
+.bub .ring{position:absolute;inset:0;pointer-events:none}
+.bub .tap{position:absolute;inset:auto 0 12%;text-align:center;font:600 13px/1.2 system-ui,sans-serif;color:#fff;text-shadow:0 1px 4px #000}
+.bub .ctl{display:flex;gap:6px;justify-content:center;margin-top:8px}
+.bub button{font:600 13px system-ui,sans-serif;border:0;border-radius:999px;padding:7px 11px;background:var(--ink);color:var(--bg);cursor:pointer}
+.bub button[hidden]{display:none}
+.bub.big{width:320px}
+.cue-on{outline:3px solid var(--teal);outline-offset:6px;border-radius:8px;transition:outline-color .6s}
+.tune{position:fixed;z-index:61;top:10px;right:10px;background:#000;color:#0f0;font:12px monospace;padding:10px;border-radius:8px;max-width:340px;white-space:pre-wrap}
+body.touring{padding-bottom:150px}
+@media (max-width:640px){.bub{left:auto;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));width:116px}.bub.big{width:200px}.bub .tap{font-size:11px}.bub button{padding:6px 9px;font-size:12px}body.touring{padding-bottom:120px}}
+@media (prefers-reduced-motion:reduce){.bub{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero" id="top">
+  <div class="eyebrow">Prepared for Tony and Mimi Lively, ZRG Medical. Oceanside, CA.</div>
+  <h1>The hospitals near your dock retire equipment every year. Make sure they call ZRG first.</h1>
+  <p class="sub">We wrote your first month of LinkedIn posts from your own listings and found the people who decide where that surplus goes. It takes 3 minutes to look through. If it's useful, reply with two words.</p>
+  <a class="launch" id="launch" href="video.mp4">
+    <img src="poster.jpg" alt="" width="480" height="270">
+    <span class="pb" aria-hidden="true"></span>
+    <span class="lt"><b>Watch Jeff walk you through this page</b><span>95 seconds. The page scrolls along with the video.</span></span>
+  </a>
+  <div class="cta">
+    <a class="btn" href="mailto:collin@founderbrands.io?subject=send%20it">Reply "send it"</a>
+    <a class="link" href="#book">or book 15 minutes</a>
+  </div>
+</header>
+
+<section id="problem">
+  <h2>Hospitals don't shop their surplus. They call whoever they already know.</h2>
+  <p>When a supply chain director has a room of retired pumps, monitors or beds, the job goes to the company that comes to mind first. In San Diego, that's often ZRG, because you've earned it since 2013 and through CMIA. <span class="flag">[verify year]</span></p>
+  <p>Outside that room, most biomed and supply chain leaders have never heard of ZRG. Every month they don't, a cleanout goes to someone else, and good equipment that could have been resold or donated goes somewhere worse.</p>
+</section>
+
+<section>
+  <h2>You already do the hard part.</h2>
+  <p>The cleanouts, the testing, the R2 recycling, the donations to MedShare. Writing about it every week is the part no owner has time for. That's the only part we do.</p>
+  <p>Luke Monteleone runs Global Med Systems, a medical equipment company, and works with us. <span class="flag">[Luke's written OK required]</span></p>
+  <div class="stats">
+    <div class="stat"><b>41%</b><span>of people invited connect</span></div>
+    <div class="stat"><b>40%</b><span>reply to messages</span></div>
+    <div class="stat"><b>9</b><span>sales calls booked in November</span></div>
+    <div class="stat"><b>$10K/mo</b><span>account won back from one message</span></div>
+  </div>
+  <div class="quote">"I wouldn't change a thing about using your service and about what we've paid for it." Luke Monteleone, CEO, Global Med Systems</div>
+  <div class="excl">We work with one equipment company per region. Southern California is open. <span class="flag">[Collin to define region]</span></div>
+</section>
+
+<section>
+  <h2>Here's what we built from your public listings and LinkedIn.</h2>
+  <div class="card" id="map">
+    <b>The map.</b> 13 of the 15 surplus leads we found are within 90 minutes of your dock.
+    <div class="video" style="margin:12px 0 0">Map of 15 seller leads around Oceanside</div>
+  </div>
+
+  <h3 id="posts">3 posts, ready to go</h3>
+  <p class="flag">Drafts from listings pulled on [date]. Nothing posts without your OK.</p>
+  <div class="card post"><div class="who">Tony Lively</div><div class="role">President, ZRG Medical</div>
+  We have a GE LOGIQ e on the store for $8,250. It has a 9L-RS linear probe made in 2021, passes self-test and shows a clean image. <span class="flag">[rest of draft 1; confirm still listed]</span></div>
+  <div class="card post"><div class="who">Tony Lively</div><div class="role">President, ZRG Medical</div>
+  We listed 27 Masimo Radius-7 pulse oximeters in October. <span class="flag">[draft 4 text]</span></div>
+  <div class="card post"><div class="who">Tony Lively</div><div class="role">President, ZRG Medical</div>
+  In 2014 we bought 80 surplus Hill-Rom beds from one hospital. <span class="flag">[draft 19 text]</span></div>
+
+  <h3 id="people">5 people to talk to first, with the message we'd send each one</h3>
+  <div class="card lead"><b>Heather Woodling</b><small>Senior Director of Supply Chain Services, Palomar Health. 20 minutes from your warehouse.</small>
+  <div class="dm">Offer to walk a storage room of retired pumps, monitors or beds and say what's worth money. <span class="flag">[full DM]</span></div></div>
+  <div class="card lead"><b>Marcia Wylie</b><small>Senior Director, Biomedical Engineering, Scripps Health. Decides when monitors, pumps and ESUs retire across five campuses.</small></div>
+  <div class="card lead"><b>Bhaskar Iduri</b><small>IT Director of Clinical Engineering, Sharp HealthCare</small></div>
+  <div class="card lead"><b>Ramana Sastry</b><small>Executive Director of Clinical Technologies, UCSF Health. Northern California.</small></div>
+  <div class="card lead"><b>Rodrigo Henao</b><small>CEO and Founder, Medilab Global. Buyer side.</small></div>
+  <p><b>You probably know half of these people already.</b> Reply with the names you know and we'll swap them for new ones, including contacts in Arizona and Northern California.</p>
+  <div class="excl" id="ask">27 more posts, 25 more leads with messages, and your profile rewrite are ready. Reply "send it" and they're in your inbox today.</div>
+</section>
+
+<section id="how">
+  <h2>How it works</h2>
+  <ol class="plan">
+    <li><b>Talk to us for one hour a month.</b> We record it. That's your whole time commitment.</li>
+    <li><b>We write and post. You approve every word.</b> Posts from your stock, your cleanouts and your view of the industry, in your voice, or Mimi's, or both.</li>
+    <li><b>We start the conversations. You take the calls.</b> We comment, connect and message supply chain and biomed leaders, and hand warm replies to you or your sales team.</li>
+  </ol>
+</section>
+
+<section>
+  <h2>What you get each month</h2>
+  <ul class="stack">
+    <li>Daily LinkedIn posts written from your one hour <span class="flag">[confirm cadence]</span></li>
+    <li>100+ comments on the posts your buyers and sellers read</li>
+    <li>150 personal messages to supply chain, biomed and buyer contacts</li>
+    <li>A profile that tells a hospital director why to call you</li>
+    <li>Warm replies routed to Tony, Randi or Brad by territory</li>
+    <li>A monthly report: who replied, and which posts started conversations</li>
+  </ul>
+  <div class="card"><b>$4,000 a month.</b> <span class="flag">[Collin to confirm price shown and terms]</span><br>
+  <b>Your first 10 posts are yours to keep.</b> If you don't like them, we part ways and you keep them. <span class="flag">[Collin to approve this risk reversal]</span></div>
+</section>
+
+<section>
+  <h2>What one extra cleanout is worth</h2>
+  <p class="flag">Defaults are placeholders. Tony edits them.</p>
+  <div class="calc">
+    <div><label for="c1">Extra cleanouts per quarter</label><input id="c1" type="number" min="0" value="1"></div>
+    <div><label for="c2">Gross profit per cleanout ($)</label><input id="c2" type="number" min="0" value="15000"></div>
+    <div><label for="c3">Extra buyer sales per month</label><input id="c3" type="number" min="0" value="2"></div>
+    <div><label for="c4">Gross profit per sale ($)</label><input id="c4" type="number" min="0" value="1500"></div>
+  </div>
+  <div class="result" id="out"></div>
+</section>
+
+<section>
+  <h2>Six months from now</h2>
+  <p>Biomed and supply chain directors at hospitals you've never served know ZRG's name before their next capital refresh. When the next 80-bed lot comes up, they call you.</p>
+  <p>If nothing changes, the next lot goes to whoever posted last week.</p>
+</section>
+
+<section>
+  <h2>Questions you'll ask</h2>
+  <details><summary>Do you work with my competitors?</summary><p>One equipment company per region. If you sign, we won't take another in Southern California. <span class="flag">[confirm]</span></p></details>
+  <details><summary>What do my hospital clients see?</summary><p>Posts about your work and short, personal messages. Nothing automated, and no pitches to people you already serve unless you say so. Give us a do-not-contact list.</p></details>
+  <details><summary>How much of my time?</summary><p>One recorded hour a month, plus approving posts on your phone.</p></details>
+  <details><summary>Will it sound like me?</summary><p>It's written from your own words on the call, and you approve every post.</p></details>
+  <details><summary>Should it come from Tony, Mimi or both?</summary><p>Your call. Many owner couples split it: one on operations and cleanouts, one on the mission.</p></details>
+  <details><summary>Can my reps use this?</summary><p>Yes. Replies in their territory go to them, and they can reshare posts.</p></details>
+  <details><summary>Who owns the content?</summary><p>You do.</p></details>
+  <details><summary>What if I want to stop?</summary><p><span class="flag">[Collin to confirm terms]</span></p></details>
+</section>
+
+<section id="book">
+  <p>Tony and Mimi, if any of this is useful, reply "send it" and I'll send everything else today. If it's not a fit, a one-word "no" helps me too.</p>
+  <div class="cta"><a class="btn" href="mailto:collin@founderbrands.io?subject=send%20it">Reply "send it"</a><a class="link" href="#">Book 15 minutes</a></div>
+  <p style="margin-top:20px">Collin Rutherford, FounderBrands <span class="flag">[phone]</span></p>
+  <p><b>P.S.</b> Which of these people do you already know? Reply with names and I'll replace them with contacts outside your current reach.</p>
+</section>
+
+<footer>Everything on this page comes from ZRG's public listings and LinkedIn. Demo v0.2, 29 Nov 2026. Placeholders in brackets.</footer>
+</div>
+<script>
+(function(){
+  var ids=["c1","c2","c3","c4"],fee=4000;
+  function v(id){var n=parseFloat(document.getElementById(id).value);return isFinite(n)&&n>0?n:0}
+  function fmt(n){return "$"+Math.round(n).toLocaleString("en-US")}
+  function run(){
+    var yr=v("c1")*4*v("c2")+v("c3")*12*v("c4");
+    var months=yr/fee;
+    document.getElementById("out").innerHTML="Added gross profit a year: <b>"+fmt(yr)+"</b>. That covers <b>"+months.toFixed(1)+"</b> months of service.";
+  }
+  ids.forEach(function(id){document.getElementById(id).addEventListener("input",run)});
+  run();
+})();
+</script>
+<div class="bub" id="bub" hidden>
+  <div class="cam" id="cam" role="button" tabindex="0" aria-label="Play Jeff's walk-through">
+    <video id="v" playsinline muted preload="auto" poster="bubble-poster.jpg"><source src="video.webm" type="video/webm"><source src="video.mp4" type="video/mp4"></video>
+    <svg class="ring" viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="none" stroke="var(--teal)" stroke-width="3" stroke-dasharray="301.6" stroke-dashoffset="301.6" id="ring" transform="rotate(-90 50 50)"/></svg>
+    <span class="tap" id="tap">Tap for sound</span>
+  </div>
+  <div class="ctl">
+    <button id="follow" hidden>Follow along</button>
+    <button id="size" aria-label="Bigger">Bigger</button>
+    <button id="close" aria-label="Close video">Close</button>
+  </div>
+</div>
+<script type="application/json" id="tour">
+{"preview":[0.3,3.8],
+ "cues":[{"t":0,"id":"top"},{"t":23.9,"id":"problem"},{"t":40.6,"id":"map"},{"t":50.3,"id":"posts"},{"t":59,"id":"people"},{"t":70,"id":"how"},{"t":84,"id":"ask"}]}
+</script>
+<script>
+/* Walk-through tour. The webcam video floats over the live, responsive page and scrolls it
+   to each section at the cue times, so it matches on any screen size.
+   Tune cue times: open the page with ?tune=1, play, press 1-7 at each section change, copy the JSON. */
+window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};
+(function(){
+  var cfg=JSON.parse(document.getElementById("tour").textContent);
+  var v=document.getElementById("v"),bub=document.getElementById("bub"),cam=document.getElementById("cam"),
+      tap=document.getElementById("tap"),ring=document.getElementById("ring"),fol=document.getElementById("follow"),
+      launch=document.getElementById("launch"),live=false,following=true,last=-1,
+      smooth=matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth";
+  function ev(n){window.va&&window.va("event",{name:n,data:{p:"zrg-medical"}})}
+  function go(i){var c=cfg.cues[i],el=c&&document.getElementById(c.id);if(!el)return;
+    document.querySelectorAll(".cue-on").forEach(function(e){e.classList.remove("cue-on")});
+    if(c.id!=="top")el.classList.add("cue-on");
+    if(following)el.scrollIntoView({behavior:smooth,block:"start"})}
+  function start(){live=true;following=true;last=-1;bub.hidden=false;document.body.classList.add("touring");
+    v.muted=false;v.loop=false;v.currentTime=0;v.controls=false;tap.textContent="";
+    var p=v.play();if(p&&p.catch)p.catch(function(){v.muted=true;v.play();tap.textContent="Tap for sound"});ev("video_play")}
+  // muted preview of the whiteboard seconds, so the bubble waves at the visitor on arrival
+  bub.hidden=false;v.play&&v.play().catch(function(){});
+  v.addEventListener("timeupdate",function(){
+    if(!live){if(v.currentTime>=cfg.preview[1])v.currentTime=cfg.preview[0];return}
+    if(v.duration)ring.style.strokeDashoffset=301.6*(1-v.currentTime/v.duration);
+    if(v.duration&&v.currentTime/v.duration>.75&&!v._q){v._q=1;ev("video_75")}
+    for(var i=cfg.cues.length-1;i>=0;i--)if(v.currentTime>=cfg.cues[i].t){if(i!==last){last=i;go(i)}break}
+  });
+  v.addEventListener("ended",function(){following=true;go(cfg.cues.length-1);tap.textContent="Replay"});
+  cam.addEventListener("click",function(){if(!live||v.ended)return start();
+    if(v.muted){v.muted=false;tap.textContent="";return}
+    if(v.paused){v.play();tap.textContent=""}else{v.pause();tap.textContent="Paused"}});
+  cam.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();cam.click()}});
+  launch.addEventListener("click",function(e){e.preventDefault();start()});
+  function userScroll(){if(live&&!v.paused&&following){following=false;fol.hidden=false}}
+  ["wheel","touchmove"].forEach(function(t){addEventListener(t,userScroll,{passive:true})});
+  addEventListener("keydown",function(e){if(/^(ArrowUp|ArrowDown|PageUp|PageDown|Home|End| )$/.test(e.key)&&e.target===document.body)userScroll()});
+  fol.addEventListener("click",function(){following=true;fol.hidden=true;go(last)});
+  document.getElementById("size").addEventListener("click",function(){var b=bub.classList.toggle("big");this.textContent=b?"Smaller":"Bigger"});
+  document.getElementById("close").addEventListener("click",function(){v.pause();bub.hidden=true;live=false;document.body.classList.remove("touring")});
+  document.querySelectorAll('a[href^="mailto:"]').forEach(function(a){a.addEventListener("click",function(){ev("cta_send_it")})});
+  if(/[?&]tune=1/.test(location.search)){var box=document.createElement("div");box.className="tune";document.body.appendChild(box);
+    var t=cfg.cues.map(function(c){return {t:c.t,id:c.id}});
+    function show(){box.textContent="t="+v.currentTime.toFixed(1)+"  press 1-"+t.length+"\n"+JSON.stringify(t)}
+    setInterval(show,200);addEventListener("keydown",function(e){var n=+e.key;if(n>=1&&n<=t.length){t[n-1].t=Math.round(v.currentTime*10)/10;show()}})}
+})();
+</script>
+
+<script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>
