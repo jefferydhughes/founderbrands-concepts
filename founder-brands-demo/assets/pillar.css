@@ -296,3 +296,30 @@ footer{padding:28px 0 40px;border-top:1px solid var(--line);font-size:13px;color
   .fas div{grid-template-columns:1fr;gap:4px}
   .fas .hd{display:none}
 }
+
+/* Live-call CTA (hot-takes-live): "Talk to Collin now" when he's free, "Book a call" when he isn't */
+.live-dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#22C55E;box-shadow:0 0 0 0 rgba(34,197,94,.6);margin-right:8px;vertical-align:middle;animation:livepulse 1.8s infinite}
+@keyframes livepulse{70%{box-shadow:0 0 0 10px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
+.btn-live{background:#22C55E;color:#06210F}
+.btn-live:hover{box-shadow:0 10px 40px -8px rgba(34,197,94,.55)}
+.btn-ghost{background:transparent;color:var(--bone);border:1px solid #2A3A5C}
+.live-panel .lp-live,.live-panel .lp-offline,.live-panel .lp-connecting{display:none}
+.live-panel[data-state="live"] .lp-live,.live-panel[data-state="offline"] .lp-offline,.live-panel[data-state="connecting"] .lp-connecting{display:block}
+.lp-head{font:700 20px/1.3 "Grotesk";margin:0 0 18px;color:var(--bone)}
+.lp-copy{color:#B9C2D6;margin:0 0 20px}
+.lp-offline .btn{width:100%}
+.lp-connecting .shout{font-size:clamp(40px,5vw,56px);color:#22C55E;outline:none}
+.lp-connecting p{color:#B9C2D6;margin-top:14px}
+.lp-connecting .btn{width:100%;margin-top:12px}
+.lp-wait{margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
+.lp-wait b{font:400 28px/1 "Anton";color:var(--bone);margin-left:6px}
+.lp-late{display:none}
+.live-panel.waited .lp-late{display:block}
+.link-btn{background:none;border:0;color:var(--smoke);font:500 14px "Inter";text-decoration:underline;cursor:pointer;margin-top:16px;padding:0}
+[hidden]{display:none!important}
+.demo-switch{position:fixed;right:16px;bottom:16px;z-index:60;display:flex;gap:4px;align-items:center;background:rgba(10,20,40,.92);border:1px solid #2A3A5C;border-radius:999px;padding:5px 6px 5px 14px;font:500 13px "Inter";color:var(--smoke);backdrop-filter:blur(8px)}
+.demo-switch span{margin-right:6px}
+.demo-switch button{font:600 13px "Inter";color:var(--bone);background:transparent;border:0;border-radius:999px;padding:8px 12px;cursor:pointer}
+.demo-switch button[aria-pressed="true"]{background:var(--volt);color:#fff}
+@media (prefers-reduced-motion:reduce){.live-dot{animation:none}}
+.demo-switch a{font:600 13px "Inter";color:var(--hi);padding:8px 10px 8px 6px;text-decoration:none}

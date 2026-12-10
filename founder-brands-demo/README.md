@@ -45,3 +45,7 @@ assets/pillar.js           pillar forms, calculator and quiz
 assets/fonts/              self-hosted woff2 (IBM Plex, Caveat, Anton, Space Grotesk, Inter; SIL OFL)
 ads/                       Meta ad creatives (PNG) and their HTML sources
 ```
+
+## Live call CTA demo
+
+`/hot-takes-live/` turns the page's one CTA into "Talk to Collin now" when he's free (his own live switch at `/live/` or `/live` in Slack, an in-call lock and his Calendly, checked server-side in `api/`), and "Book a call with Collin" when he isn't. Without a `CALENDLY_TOKEN` it runs in demo mode with an online/busy switch. Plan, setup steps and risks: `docs/LIVE-CALL-CTA-PLAN.md`.
