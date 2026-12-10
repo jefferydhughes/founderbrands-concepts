@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0A1428">
+<title>Live switch | FounderBrands</title>
+<link rel="stylesheet" href="../assets/pillar.css">
+<style>
+/* Collin's private switch. Bookmark it on the phone home screen. One job: am I taking live calls right now? */
+body{min-height:100vh;display:flex;flex-direction:column}
+.sw{flex:1;width:min(480px,100% - 32px);margin:0 auto;padding:28px 0 40px;display:flex;flex-direction:column;gap:22px}
+.sw-top{display:flex;justify-content:space-between;align-items:center}
+.sw-top b{font:700 18px "Grotesk"}
+.sw-top span{font-size:13px;color:var(--smoke)}
+.state{border:1px solid #2A3A5C;border-radius:18px;padding:28px 24px;background:var(--char);text-align:center}
+.state .ring{width:150px;height:150px;margin:4px auto 18px;border-radius:50%;display:grid;place-items:center;border:6px solid #2A3A5C;font:400 34px/1 "Anton";text-transform:uppercase;letter-spacing:.02em;color:var(--smoke)}
+.state[data-s="live"] .ring{border-color:#22C55E;color:#22C55E;box-shadow:0 0 0 0 rgba(34,197,94,.5);animation:ringpulse 2s infinite}
+.state[data-s="call"] .ring{border-color:#F0B35A;color:#F0B35A}
+@keyframes ringpulse{70%{box-shadow:0 0 0 18px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
+.state p{margin:0 auto;color:#B9C2D6;font-size:17px;max-width:34ch}
+.state .until{font:700 20px "Grotesk";color:var(--bone);margin-bottom:6px}
+.group{display:grid;gap:10px}
+.group h2{font:700 15px "Grotesk";color:var(--smoke);margin:0 0 2px}
+.durs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.sw .btn{width:100%;padding:18px 12px;font-size:17px}
+.btn-off{background:transparent;color:var(--bone);border:1px solid #2A3A5C}
+.btn-amber{background:#F0B35A;color:#2A1B00}
+.keybox{display:grid;gap:10px}
+.keybox input{width:100%;font:400 17px "Inter";color:var(--bone);background:var(--carbon);border:1px solid #2A3A5C;border-radius:8px;padding:14px}
+.note{font-size:14px;color:var(--smoke);margin:0;line-height:1.5}
+.note a{color:var(--hi)}
+.demo-banner{border:1px dashed #3A4C72;border-radius:12px;padding:14px 16px;font-size:14px;color:#B9C2D6}
+.err{color:#FF8A8D;font-weight:600;font-size:15px;margin:0}
+@media (prefers-reduced-motion:reduce){.state[data-s="live"] .ring{animation:none}}
+</style>
+</head>
+<body>
+<main class="sw">
+  <div class="sw-top"><b>FounderBrands</b><span>Live switch</span></div>
+
+  <p class="demo-banner" data-demo hidden><b>Demo.</b> Not connected to the server yet, so this switch lives in this browser only. Open <a href="../hot-takes-live/">the landing page</a> in another tab and flip this: its button changes within a second.</p>
+
+  <form class="keybox" data-keyform hidden>
+    <label for="k" style="font:700 15px 'Grotesk'">Enter your switch key</label>
+    <input id="k" type="password" autocomplete="current-password" placeholder="From your private link">
+    <button class="btn" type="submit">Unlock</button>
+    <p class="err" data-keyerr hidden>That key didn't work.</p>
+  </form>
+
+  <section data-panel hidden>
+    <div class="state" data-s="off" aria-live="polite">
+      <div class="ring" data-ring>Off</div>
+      <p class="until" data-until></p>
+      <p data-text>Visitors see "Book a call with Collin".</p>
+    </div>
+
+    <div class="group" style="margin-top:22px">
+      <h2 data-go-h>Take live calls for</h2>
+      <div class="durs">
+        <button class="btn btn-live" type="button" data-on="30">30 min</button>
+        <button class="btn btn-live" type="button" data-on="60">1 hour</button>
+        <button class="btn btn-live" type="button" data-on="120">2 hours</button>
+      </div>
+      <button class="btn btn-amber" type="button" data-act="free" hidden>I'm off the call, open the line</button>
+      <button class="btn btn-off" type="button" data-act="off" hidden>Go offline now</button>
+      <p class="err" data-err hidden></p>
+    </div>
+
+    <p class="note" style="margin-top:22px">Live switches itself off when the time runs out, so you can't forget. When someone starts a call, you're marked busy for 30 minutes so the next visitor gets the booking button. Your Calendly still wins: if something's booked in the next 20 minutes, visitors see the booking button.</p>
+  </section>
+</main>
+<script>
+{
+  const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+  const DEMO_KEY = 'fbLiveDemo';
+  let key = null, demo = false, poll = null;
+
+  const store = {
+    get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+    set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} },
+    del(k) { try { localStorage.removeItem(k); } catch (e) {} }
+  };
+  const fmt = iso => new Date(iso).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+
+  function render(p) {
+    const st = $('.state');
+    const s = !p.live ? 'off' : p.inCall ? 'call' : 'live';
+    st.dataset.s = s;
+    $('[data-ring]').textContent = s === 'off' ? 'Off' : s === 'call' ? 'On a call' : 'Live';
+    $('[data-until]').textContent = s === 'live' ? 'Live until ' + fmt(p.liveUntil) : s === 'call' ? 'With ' + p.inCall.name + ' until ' + fmt(p.inCall.until) : '';
+    $('[data-text]').textContent = s === 'off' ? 'Visitors see "Book a call with Collin".' : s === 'call' ? 'Visitors see the booking button until you open the line.' : 'Visitors see "Talk to Collin now".';
+    $('[data-go-h]').textContent = s === 'off' ? 'Take live calls for' : 'Keep me live for the next';
+    $('[data-act="off"]').hidden = s === 'off';
+    $('[data-act="free"]').hidden = s !== 'call';
+  }
+
+  // ---- demo: state in localStorage, shared with the landing page in the same browser ----
+  function demoState() {
+    let d = null; try { d = JSON.parse(store.get(DEMO_KEY) || 'null'); } catch (e) {}
+    const live = !!(d && d.until > Date.now());
+    return { live, liveUntil: live ? new Date(d.until).toISOString() : null, inCall: null };
+  }
+  function demoAct(action, minutes) {
+    if (action === 'on') store.set(DEMO_KEY, JSON.stringify({ until: Date.now() + minutes * 60e3 }));
+    else store.set(DEMO_KEY, JSON.stringify({ until: 0 }));
+    return demoState();
+  }
+
+  async function api(method, body) {
+    const url = '/api/presence' + (method === 'GET' ? '?key=' + encodeURIComponent(key) : '');
+    const r = await fetch(url, { method, cache: 'no-store', headers: body ? { 'Content-Type': 'application/json' } : {}, body: body ? JSON.stringify({ key, ...body }) : undefined });
+    if (r.status === 401) throw new Error('key');
+    return r.json();
+  }
+
+  async function act(action, minutes) {
+    $('[data-err]').hidden = true;
+    try { render(demo ? demoAct(action, minutes) : await api('POST', { action, minutes })); }
+    catch (e) { $('[data-err]').textContent = "Couldn't reach the switch. Check your connection and try again."; $('[data-err]').hidden = false; }
+  }
+
+  $$('[data-on]').forEach(b => b.addEventListener('click', () => act('on', +b.dataset.on)));
+  $$('[data-act]').forEach(b => b.addEventListener('click', () => act(b.dataset.act)));
+
+  function showPanel(p) { $('[data-keyform]').hidden = true; $('[data-panel]').hidden = false; render(p); }
+
+  async function start() {
+    const u = new URL(location.href);
+    if (u.searchParams.get('key')) { store.set('fbLiveKey', u.searchParams.get('key')); u.searchParams.delete('key'); history.replaceState(null, '', u.pathname + u.search); }
+    key = store.get('fbLiveKey');
+    let probe = null;
+    try { probe = await fetch('/api/presence', { cache: 'no-store' }).then(r => r.ok || r.status === 401 ? r.json() : null); } catch (e) {}
+    if (!probe || probe.configured === false) {
+      demo = true; $('[data-demo]').hidden = false; showPanel(demoState());
+      addEventListener('storage', e => { if (e.key === DEMO_KEY) render(demoState()); });
+      poll = setInterval(() => render(demoState()), 15000);
+      return;
+    }
+    if (!key) { $('[data-keyform]').hidden = false; return; }
+    try { showPanel(await api('GET')); poll = setInterval(async () => { try { render(await api('GET')); } catch (e) {} }, 30000); }
+    catch (e) { store.del('fbLiveKey'); key = null; $('[data-keyform]').hidden = false; $('[data-keyerr]').hidden = e.message !== 'key'; }
+  }
+
+  $('[data-keyform]').addEventListener('submit', e => { e.preventDefault(); store.set('fbLiveKey', $('#k').value.trim()); start(); });
+  start();
+}
+</script>
+</body>
+</html>

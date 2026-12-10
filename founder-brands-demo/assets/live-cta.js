@@ -1,7 +1,9 @@
 // Live-call CTA: "Talk to Collin now" when he's free, "Book a call with Collin" when he isn't.
 // Availability comes from /api/availability (Calendly busy times + live hours + kill switch).
-// With no backend configured (local file, or no CALENDLY_TOKEN) it runs in demo mode:
-//   ?live=0 starts offline, anything else starts online, and a small switch lets you flip states.
+// Collin decides when he's live, from /live/ or the /live Slack command; the server adds his calendar and an in-call lock.
+// With no backend configured (local file, or no KV store) it runs in demo mode. The demo state is shared with
+// the /live/ page through localStorage, so flipping the switch there changes this page within a second.
+// ?live=0 / ?live=1 force a state, and a small switch in the corner flips it too.
 (function () {
   var EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   var BOOK = 'https://calendly.com/collin-founderbrands/founderbrands-discovery-call';
@@ -14,6 +16,8 @@
   function qa(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
 
   var OFFLINE_LINE = {
+    away: "Collin's away from his desk right now.",
+    incall: "Collin's on a call with another founder right now.",
     busy: "Collin's on a client call right now.",
     hours: "Collin's offline for the day.",
     switch: "Collin's heads-down right now.",
@@ -58,21 +62,39 @@
       });
   }
 
+  var DEMO_KEY = 'fbLiveDemo';
+  function demoLive() {
+    try {
+      var d = JSON.parse(localStorage.getItem(DEMO_KEY) || 'null');
+      if (!d) return true;                                   // demo starts online until the switch says otherwise
+      return d.until > Date.now();
+    } catch (e) { return true; }
+  }
+
   var demoStarted = false;
   function startDemo() {
     if (demoStarted) return;
     demoStarted = true;
-    S.live = new URLSearchParams(location.search).get('live') !== '0';
-    S.reason = 'busy';
+    var forced = new URLSearchParams(location.search).get('live');
+    S.live = forced ? forced !== '0' : demoLive();
+    S.reason = 'away';
+    addEventListener('storage', function (e) {
+      if (e.key !== DEMO_KEY) return;
+      S.live = demoLive();
+      if (!S.live && panel && panel.dataset.state === 'connecting') reset();
+      render();
+    });
+    setInterval(function () { if (!forced && S.live && !demoLive()) { S.live = false; render(); } }, 15000);
     var sw = document.createElement('div');
     sw.className = 'demo-switch';
     sw.setAttribute('data-demo-switch', '');
     sw.setAttribute('role', 'group');
     sw.setAttribute('aria-label', 'Demo: preview Collin as online or offline');
-    sw.innerHTML = '<span>Demo</span><button type="button" data-set="on">Collin online</button><button type="button" data-set="off">Collin busy</button>';
+    sw.innerHTML = '<span>Demo</span><button type="button" data-set="on">Collin live</button><button type="button" data-set="off">Collin away</button><a href="../live/" target="_blank" rel="noopener">Open his switch</a>';
     sw.addEventListener('click', function (e) {
       var b = e.target.closest('button'); if (!b) return;
       S.live = b.dataset.set === 'on';
+      try { if (S.live) localStorage.setItem(DEMO_KEY, JSON.stringify({ until: Date.now() + 3600e3 })); else localStorage.setItem(DEMO_KEY, JSON.stringify({ until: 0 })); } catch (err) {}
       if (panel && panel.dataset.state === 'connecting') reset();
       render();
     });

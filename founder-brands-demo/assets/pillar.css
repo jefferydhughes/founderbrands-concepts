@@ -322,3 +322,4 @@ footer{padding:28px 0 40px;border-top:1px solid var(--line);font-size:13px;color
 .demo-switch button{font:600 13px "Inter";color:var(--bone);background:transparent;border:0;border-radius:999px;padding:8px 12px;cursor:pointer}
 .demo-switch button[aria-pressed="true"]{background:var(--volt);color:#fff}
 @media (prefers-reduced-motion:reduce){.live-dot{animation:none}}
+.demo-switch a{font:600 13px "Inter";color:var(--hi);padding:8px 10px 8px 6px;text-decoration:none}
